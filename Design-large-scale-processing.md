@@ -5,6 +5,8 @@ The current design is in fact an early prototype:
 * zookeeper does not have a very convenient UI for internal operations
 * zookeeper is basic key/value store, no search/query functionality
 * the aggregator itself is responsible for tracking of all these jobs, and launching new ones. It's not entirely clear if this would work well in an active/active HA setup. It also increases the workload for the aggregator, while it should rather focus on handling requests?
+* Because there is currently no background process feature in the aggregator implementation, the (sub)job status tracking is only triggered when the user polls for the parent job status. If the end user stops polling for some reason, status updates will never reach the aggregator
+
 
 # NiFi based design
 
