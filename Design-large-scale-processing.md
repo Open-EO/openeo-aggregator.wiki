@@ -15,10 +15,10 @@ VITO has considerable experience with a nifi based design:
 * A nifi flow picks up subtasks from ES, and submits them to compatible backends.
 * Complex logic, for instance to determine ordering, priorities, compatible backends, should preferably be computed in the aggregator already and stored in the subtask metadata. This avoids very complex logic in the nifi system, which is somewhat annoying to manage.
 * Nifi gives us a number of nice features:
-** Support for ordering jobs, priorities
-** Sending emails, for instance upon failure of a subjob.
-** Very reliable with respect to failure. Nifi will not easily loose track of jobs, and can pick up where it left of. 
-** Full traceability/auditing
+  * Support for ordering jobs, priorities
+  * Sending emails, for instance upon failure of a subjob.
+  * Very reliable with respect to failure. Nifi will not easily loose track of jobs, and can pick up where it left of. 
+  * Full traceability/auditing
 * NiFi persists state changes into elasticsearch as well, so we have coarse grained state in ES + fine grained state in nifi itself.
 * NiFi can also trigger other flow, for instance if a job finishes, we may want to index the stac result metadata into a catalog.
 
